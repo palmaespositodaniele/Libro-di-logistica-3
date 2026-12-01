@@ -1223,6 +1223,8 @@ window.Motore = (function () {
         const [x, y] = unAsse(v, ax);
         if (y) presaLibro.oltre -= y * dt * 1.2;
         if (x) libroVR.scala = Math.min(2.5, Math.max(0.35, libroVR.scala * Math.exp(x * dt * 1.2)));
+      } else if (leggio.modo === 'vera' && !salto && mondo && mondo.leva && mondo.leva(f, ax, dt, v.c)) {
+        // Facoltativo: a grandezza vera un mondo può usare la levetta (per esempio il sestante); come nel libro di astronomia
       } else if (leggio.modo === 'vera' && !salto) {
         // Con un controller solo, quello cammina
         esplora(v, ax, dt, f.handedness !== 'right' || vere.length < 2);
